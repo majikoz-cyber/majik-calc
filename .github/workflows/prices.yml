@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch tgju
         run: |
-          curl -s --max-time 30 "https://api.tgju.org/v1/widget/tmp?keys=137138,137137,137139,137140,137141,137119,137123,137120,137121,137122,137225,137207,137221,137222,137218" -o prices.json
-          head -c 200 prices.json
+          curl -sf --max-time 30 "https://api.tgju.org/v1/widget/tmp?keys=137138,137137,137139,137140,137141,137119,137123,137120,137121,137122,137225,137207,137221,137222,137218" -o /tmp/prices.json
+          jq -e '.response.indicators | length > 0' /tmp/prices.json > /dev/null
+          mv /tmp/prices.json prices.json
       - name: Commit
         run: |
           git config user.name "price-bot"
